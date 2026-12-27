@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+title: "PC-91112: Quenched Transverse Heat Averaging for the Tracer Cloud Center on the 3D Manhattan Lattice"
+message: "If you use this proof or accompanying notes, please cite this repository."
+type: software
+authors:
+  - family-names: Chen
+    given-names: Bo
+    affiliation: "University of Hong Kong"
+repository-code: "https://github.com/bochencs/pc91112-manhattan-lattice-quenched-cloud-center"
+date-released: "2026-12-27"

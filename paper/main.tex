@@ -1,0 +1,1329 @@
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=-1
+\pdftrailerid{}
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}]{hyperref}
+
+\title{Quenched Transverse Heat Averaging for the Tracer Cloud Center on the Three-Dimensional Manhattan Lattice}
+\author{Bo Chen\\University of Hong Kong}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a complete affirmative resolution of OpenPhysics Commons problem PC-91112 for the continuous-time random walk on the three-dimensional Manhattan lattice ($d_{\mathrm{fix}}=3$, rate one along each oriented coordinate line). Using the variational coarse-graining framework of Nguyen (arXiv:2612.38053v1), we sharpen the cell defect bound at the original rates by introducing a secondary flux-only cell correction on smaller cubes and then iterating a fixed-ratio two-partition contraction at a fixed Fourier cutoff. This yields a stationary resolvent approximation for the quenched drift with $L^2$ error $o(\sqrt{T}/\sqrt[4]{\log(e+T)})$ and proves
+\[
+  \mathbb{E}\,|m_T - h_T|^2 = o\!\left(\frac{T}{\sqrt{\log(e+T)}}\right) \qquad (T\to\infty),
+\]
+where $m_T(\omega) = E_0^\omega X_1(T)$ is the quenched first-coordinate cloud center and $h_T$ is the transverse heat-averaged predictor driven solely by the first-axis line orientations at diffusivity $D_T = \sqrt{2/\pi}\sqrt{\log(e+T)}$. In addition, we establish two extensions: (i) a time-uniform maximal coupling $\mathbb{E}\sup_{0\le t\le T}|m_t - h_t^{D_T}|^2 + \mathbb{E}\sup_{0\le t\le T}|m_t - h_t^{D_t}|^2 = o(T/\sqrt{\log(e+T)})$, yielding joint convergence in $C([0,1],\mathbb{R}^3)$ to three independent centered Gaussian processes with explicit logarithmic covariance; and (ii) the anisotropic counterpart when two coordinate families are oriented and the third is unoriented ($d_{\mathrm{fix}}=2$), with $D_T = ((3/(2\pi))\log(e+T))^{2/3}$ and mean-square error $o(T/\sqrt{D_T})$.
+\end{abstract}
+
+\section{Quenched Cloud Center on the 3D Manhattan Lattice}
+
+We prove the approximation in PC-91112. Use T.-M. Nguyen, *Superdiffusive
+invariance principles for the 3D Manhattan walk and the Matheron--de Marsily
+model*, arXiv:2612.38053v1, denoted N. Equation numbers preceded by N
+refer to that version. We use the setting \(d_{\rm fix}=3,\ \nu=1\).
+In particular the lattice generator has rate one in each of the three
+prescribed directions.
+
+The proof needs an improvement of the cell error in N at the original
+rates. In a comparison of two frequency cutoffs we solve an additional
+cell problem on much smaller cubes for the flux alone. We then hold the
+frequency cutoff fixed while increasing the cell size by a small power
+of the effective diffusivity. This last step makes the drift error small
+enough for the quenched mean.
+
+\subsection{Notation and inputs}
+
+All lengths used for cells or frequency cutoffs are dyadic, with rounding
+by a factor less than two understood. Write \(D_X=[0,X]^3\cap\mathbb Z^3\).
+Write \(k_K\) for the stream coefficients N(35) at cutoff \(K\). They do
+not depend on the scalar normalization when all three directions are
+oriented. The retained low drift \(v_K\) consists of the parts of the three
+orientation fields with transverse frequency \(|\xi|\le1/K\).
+Use the additive weights N(12), means and norms as there. In particular
+on a cube \(Q\), \(k_{K,Q}\) acts by N(16) and is skew. Weighted assembly
+of local fields on shared edges means averaging with weights
+\(w_Q(e)/w_U(e)\) within a larger cell \(U\), or \(w_Q(e)\) on the lattice.
+The stream operator respects this rule by N(30).
+
+For \(s>0\) use normalized data \(c=(p,q)\), physical data
+\((P,H)=(p/\sqrt s,\sqrt s\,q)\). Write \(M^K(Q;s)\) for the symmetric
+matrix with quadratic form
+\[
+ c\cdot M^K(Q;s)c
+ =\min \|F\|_Q^2+\|g-k_{K,Q}F\|_Q^2,\qquad
+ F=P+\nabla u,\quad g=H+j .                                      \tag{1}
+\]
+Here \(u\) vanishes on the boundary and \(j\) is orthogonal to every
+gradient on the cube. At the minimum \(g-k_{K,Q}F=\nabla\psi\), and
+\(Y=(F,\nabla\psi)\). Both \(F\pm\nabla\psi\) are gradients harmonic
+for \(I\pm k_K\) in the interior, by N(22)--(23). The means of
+\(F+k_{K,Q}\nabla\psi,\nabla\psi\) give the two components of \(M c\)
+after scaling respectively by \(1/\sqrt s,\sqrt s\), by N(24).
+
+Write \(s_X=\bar s_{X,*}\) and \(e_X=\delta_X\) in N(38),(40).
+In particular, with normalization \(s_X\),
+\[
+ I\le \mathbb E M^X(D_X;s_X)\le (1+e_X)I,\qquad
+ \operatorname{tr}(\mathbb E M^X-I)=e_X .
+\]
+The flux block of this expectation is the identity, and its off-diagonal
+blocks vanish. For every individual matrix \(M\) in (1), or its expectation,
+\(S M^{-1} S\le M\), where \(S\) interchanges the two triples, by N(26)
+and convexity of inversion. Thus \(M\le(1+b)I\) implies
+\(\|M-I\|\le b\) for \(b\ge0\).
+N Proposition 4.7 gives
+\[
+ s_X\sim \tfrac2{\sqrt\pi}\sqrt{\log X},\qquad e_X=O(s_X^{-\rho})
+                                                               \tag{2}
+\]
+for some \(\rho>0\). We decrease \(\rho\) below 1 if necessary.
+
+We often compare lengths within fixed powers of \(s=s_R\) of one large
+length \(R\). All their \(s_X\) are then asymptotic to \(s\). Constants
+may depend on those powers. Write \(\lesssim_{\log}\) to permit a fixed
+power of \(1+\log s\). Statements with overwhelming probability have
+complement \(O_N(s^{-N})\) for every \(N\). We will only take polynomially
+many simultaneous events. By N(44)--(47) all cell energies and full stream
+suprema used below have polynomial bounds in \(s\) in every fixed moment,
+uniformly for bounded normalized data. Thus exceptional sets of this kind
+cost less than any fixed inverse power in fixed moments. For instance on
+any of our cells the full stream maximum is \(\le s^3\) with overwhelming
+probability by the subgaussian tail and \(\log |D_X|=O(s^2)\).
+
+We detail several uses of N.
+
+\begin{itemize}
+\item For one fixed cutoff, subadditivity N(31) gives the exact mean energy
+drop from partition cells to the large cell as the average of
+\(\|Y_Q-Y_U\|_Q^2\) for the same physical data.
+\item If \(M^K(B;s)\le C I\), any gradient harmonic on \(B\) for \(I-k_K\)
+or \(I+k_K\) satisfies
+\[
+ s|\langle\nabla h\rangle_B|^2+
+ s^{-1}|\langle(I\mp k_{K,B})\nabla h\rangle_B|^2
+ \le 2C\|\nabla h\|_B^2 .                                       \tag{3}
+\]
+This is N(77), or its version for the other sign by flipping the flux
+in (1). Indeed the dual admissible pair in N(25) is the gradient and
+its signed harmonic flux chosen to cancel the skew term.
+\item For \(a\)-cubes tiling an \(m\)-cube with \(m/a\ge s^B\), N Proposition
+3.3 with constant polynomial implies that the averages of \(M^a(D_a;s_a)\)
+and of \(\|u/a\|_{D_a}^2\) differ from their expectations by at most
+\(s^{-10}\) with overwhelming probability, for a fixed sufficiently
+large \(B\). Here \(u\) refers to the minimizer at cutoff \(a\) on the
+individual \(a\)-cells. The potential divided by \(a\) is a deterministic
+bounded linear function of \(F-P\), by Poincaré and zero boundary values,
+so these are forms N(49) up to fixed factors. Use N(63) with an exponent
+larger than 10 and moment order \(\lfloor\log s_a\rfloor\). The assumptions
+N(41) follow from (2).
+\item On a cube \(Q\) of side \(a\), let \(k=k_a\), \(\ell=k_K-k_a\)
+with \(K\ge a\), and let \(Y=(F,\nabla\psi)\) minimize for \(k\).
+Then for deterministic bounded normalized data
+\[
+ \left|\mathbb E\langle\nabla\psi,\ell_Q F\rangle_Q\right|
+ \le C_N s^{-N}                                                 \tag{4}
+\]
+for any \(N\). Indeed expand each plaquette coefficient of \(\ell\)
+in powers of the displacement divided by \(a\) from a cube corner, as
+in N \S3.3.1 (repeated in N(106)). The Fourier multiplier on the band is bounded by \(C/|\xi|\)
+on each transverse plane. After extracting \(1/\alpha!\), each random
+coefficient has standard deviation at most \(C\sqrt{\log(K/a)}\)
+and individual orientation coefficients bounded by \(C/a\), by integration
+in frequency. Divide by \(C(1+\log s)\) to meet N(50). Their covariance
+with every old stream coefficient vanishes by disjoint Fourier support.
+The deterministic bilinear forms in \(Y\) have uniformly bounded norm
+by N(16),(46). Thus N Proposition 3.1 with \(n=m=1\), N(48) as verified
+there, replaces each random coefficient by an independent centered
+Gaussian at cost \(s^{O(1)}a^{-1/2}\) before summing \(1/\alpha!\).
+Here independence is from the old fields. This proves (4). The same series
+and the subgaussian inequality give on all our \(a\)-cells
+\[
+ \|\ell\|_\infty+a\|\nabla_{\rm lat}\ell\|_\infty
+       +a\|v_a-v_K\|_\infty\lesssim_{\log}1                      \tag{5}
+\]
+with overwhelming probability. For example each of these suprema has
+moment of order \(m\) bounded by \(C\sqrt{m(1+\log s)}\) by Minkowski
+and the series. One can include \(a v_a\) by the same argument.
+\end{itemize}
+
+\subsection{Small cells and a potential estimate}
+
+Suppose for now \(e_X\lesssim_{\log}s^{-\mu}\) for all sufficiently
+large dyadic \(X\), with \(0<\mu\le 2\), using \(s_X\) in that assertion.
+In comparisons write
+\[
+ \eta=s^{-\mu},\qquad b_0=\eta+s^{-1}.
+\]
+First we give estimates with a loss \(b_0\). For unit normalized data
+at the matching length and cutoff \(a\),
+\[
+ \mathbb E\|u/a\|_{D_a}^2\lesssim b_0(1+\log s)^{O(1)}.            \tag{6}
+\]
+For \(p=q\) this is N(185), rescaled by \(1/\sqrt{s_a}\) in the
+potential. Averaging over the shift in N(185) is spatial averaging on
+one cube since the potential vanishes on its boundary. The case \(p=-q\)
+follows by reversing the orientations and the flux. Linearity gives (6).
+
+Let \(\Pi_Q\) denote projection on all gradients. For zero boundary
+values of \(u\), N(103)--(104) or summation by parts gives
+\[
+ \|\Pi_Q \ell_Q\nabla u\|_Q\le C\|v_a-v_K\|_\infty\,\|u\|_Q .      \tag{7}
+\]
+This holds also on smaller cubes with the same two stream cutoffs.
+Use the old minimizer on \(Q\) of side \(a\) for the new cutoff \(K\ge a\),
+adding \((I-\Pi_Q)\ell_Q F\) to its flux. Its transformed pair is
+\(Y-(0,\Pi_Q\ell_Q F)\). By (4) the expected linear term is negligible.
+The mean square of the change is \(\lesssim_{\log} b_0\) by (5)--(7).
+Therefore
+\[
+ \|\mathbb E M^K(D_a;s_a)-I\|\lesssim_{\log} b_0 .                 \tag{8}
+\]
+For \(a=K\) this is automatic. Subadditivity up to \(D_K\) and the
+flux block there imply \(|s_a/s_K-1|\lesssim_{\log} b_0\).
+Thus (8) also holds in the normalization of any of the compared lengths.
+
+We record a rough high-probability consequence. For every cell of side
+\(X\le K\) in our range,
+\[
+ \|M^K(D_X;s)-I\|\lesssim_{\log} \sqrt{b_0}                       \tag{9}
+\]
+with overwhelming probability. Tile by \(a\)-cubes with \(a\asymp Xs^{-B-1}\).
+Use the preceding trial and subadditivity. The average of the old energy
+is bounded by \(1+O_{\log}(b_0)\) for unit data by concentration.
+The average squared change is \(O_{\log}(b_0)\) by (5), (7) and the same
+concentration applied to (6). Cauchy--Schwarz gives the upper bound with
+error \(O_{\log}(\sqrt{b_0})\), hence both sides by duality. These
+arguments are uniform over the data by applying the quadratic estimates
+to a fixed basis and polarizing the averages before taking the upper bound.
+In particular all smaller cells used below have \(M\le2I\) outside
+exceptional events. For \(X>K\) one can partition into \(K\)-cubes
+and obtain the same rough bound.
+
+We next improve the potential estimate. For \(X\) comparable within
+powers of \(s\) to \(K\), take a partition into \(a\)-cubes with
+\(a\le Xs^{-10}\) and \(a\le K\), still within fixed powers.
+Use the same cutoff \(K\) and normalization \(s\) throughout.
+The mean drop in (1) is \(O_{\log}(b_0)\) by (8) and duality, also when
+\(X>K\) by subadditivity. The two potentials defining \(Y_X-Y_a\)
+have sum and difference harmonic for the two signs in the small cube.
+Apply (3) there and use that the small-cell potential has mean gradient
+zero. Thus
+\[
+ s\mathbb E\operatorname{av}_{Q}|\langle\nabla u_X\rangle_Q|^2
+ \lesssim_{\log} b_0.
+\]
+For any zero-boundary function the row-summing argument N(79)--(80)
+gives
+\[
+ \|u_X/X\|_{D_X}^2
+ \le C(a/X)^2\|\nabla u_X\|_{D_X}^2+
+ C\operatorname{av}_{Q}|\langle\nabla u_X\rangle_Q|^2 .            \tag{10}
+\]
+Indeed on rows parallel to the first coordinate the initial face
+average is zero, each successive face average changes by \(a\) times
+the small-cell mean gradient component, and the fluctuation inside
+a cell costs \(C a^2\|\nabla u_X\|_Q^2\). This proves
+\[
+ \mathbb E\|u_X/X\|_{D_X}^2\lesssim_{\log} b_0/s .                 \tag{11}
+\]
+
+\subsection{A flux correction on smaller cubes}
+
+We use (11) to improve (8) to
+\[
+ \mathbb E M^K(D_a;s_a)\le\mathbb E M^a(D_a;s_a)+
+            O_{\log}(b_0/s)I,\qquad a\le K.                     \tag{12}
+\]
+All lengths here remain within fixed powers of \(s\) of the reference
+length. Keep the notation of (4) on \(Q=D_a\). Partition \(Q\) into
+cubes \(E\) of side \(l\asymp a s^{-20}\). On each \(E\), add the minimizer
+for the \emph{old} cutoff \(a\) at physical data
+\[
+ (0,H_E),\qquad H_E=-\ell(x_E)P
+\]
+where \(x_E\) is a lower corner and \(\ell(x_E)\) denotes the constant
+skew matrix of the band coefficients. More precisely, add its potential
+\(u'\) to \(u\), and only its zero-normal-flux correction \(j'\) to \(g\),
+using weighted assembly. In addition add the solenoidal projections of
+\(\ell_Q\nabla u\) on \(Q\) and \(\ell_E\nabla u'\) on each \(E\).
+These variations are admissible, since each extra potential vanishes
+on the appropriate boundary, and every added current is orthogonal to
+all gradients there.
+
+Write \(Y+\Delta\) for the transformed trial at cutoff \(K\).
+By N(30) and additivity, on assembly
+the change is the sum of the following terms:
+\[
+ (\nabla u',H_E+j'-k_{a,E}\nabla u'),\quad
+ (0,-\ell_E P-H_E),\quad (0,-\Pi_Q\ell_Q\nabla u),\quad
+ (0,-\Pi_E\ell_E\nabla u').
+\]
+The first has cell norm \(O_{\log}(1/s)\) by (9) on \(E\), since
+\(|H_E|/\sqrt{s_a}\lesssim_{\log}1/s\). The second is
+\(O_{\log}(l/(a\sqrt s))\) by (5) and the constant-coefficient action
+of N(16). The last is \(O_{\log}(l/(a s))\) by (7), Poincaré and the
+first bound. These three estimates hold with overwhelming probability.
+Consequently
+\[
+ \|\Delta\|_Q^2\lesssim_{\log} s^{-2}+\|u/a\|_Q^2                 \tag{13}
+\]
+with overwhelming probability. For the linear term use the first
+variation at the old minimizer. All admissible variations disappear,
+leaving
+\[
+ \langle Y,\Delta\rangle_Q
+ =-\langle\nabla\psi,\ell_Q F\rangle_Q
+    -\langle\nabla\psi,\ell_Q\nabla u'\rangle_Q .
+\]
+The second term uses the last projection bound above, since
+\(\nabla\psi\) restricts to a gradient on every \(E\). Its expectation
+in absolute value is \(O(s^{-10})\). The first is covered by (4).
+Together (11) and (13) prove (12).
+
+Set \(b_1=\eta+s^{-2}\). By duality and subadditivity as after (8),
+\[
+ |s_X/s_K-1|+\|\mathbb E M^K(D_X;s)-I\|\lesssim_{\log} b_1,\qquad
+ \mathbb E\|u_X/X\|_{D_X}^2\lesssim_{\log} b_1/s .                \tag{14}
+\]
+The assertion for \(X>K\) follows by tiling with \(K\)-cubes, and
+the potential estimate follows by repeating (10) with the improved
+expected drop. The change of normalization in (14) uses the same
+ratio estimate, applying it also between the reference length and
+each of the two lengths.
+
+\subsection{Fluctuations of the cell matrices}
+
+We claim, for \(m,K\) within the same range of powers,
+\[
+ \Big(\mathbb E\|M^K(D_m;s)-I\|^2\Big)^{1/2}
+ \lesssim_{\log}
+ b_1+\sqrt{b_1/s}+\frac{\sqrt{b_0}}s+
+                    \frac{1}{s}\min(1,K/m).                    \tag{15}
+\]
+Tile by \(a\)-cubes with \(a\asymp\min(m,K)s^{-B-2}\) and use the
+trial in \S3 on each such \(Q\) at normalization \(s\). By concentration
+and (14), the average of the old energies is at most
+\(1+O_{\log}(b_1)\) for unit data with overwhelming probability.
+The averaged square in (13) is \(O_{\log}(b_1/s+s^{-2})\) by the same
+concentration and (14). The linear term involving \(u'\) is negligible
+by Cauchy--Schwarz as above, now for the average. In the remaining
+linear term the part involving \(\nabla u\) instead of \(P\) costs
+\(O_{\log}(\sqrt{b_1/s})\) by (7) and the same concentration.
+We have to estimate only
+\[
+       \operatorname{av}_Q\langle\nabla\psi_Q,\ell_Q P\rangle_Q .
+                                                                    \tag{16}
+\]
+
+Use again the \(l\)-cells \(E\) of \S3. With \(Y_E\) now denoting the
+old-cutoff minimizer in \(E\) for the \emph{same} data as on \(Q\), (3)
+and subadditivity give
+\[
+ \mathbb E\operatorname{av}_{Q,E}
+   s|\langle\nabla\psi_Q-\nabla\psi_E\rangle_E|^2
+       \lesssim_{\log} b_1 .
+\]
+Indeed the sum and difference of the two gradient discrepancies in
+\(Y_Q-Y_E\) are harmonic, and the expected energy drop is bounded by
+(14). Moreover \(\sqrt s\langle\nabla\psi_E\rangle_E\) is the last
+triple of \(M^a(E;s)c\), so by (9)
+\[
+ \mathbb E\operatorname{av}_{Q,E}
+   |\sqrt s\langle\nabla\psi_Q\rangle_E-q|^2
+       \lesssim_{\log} b_0 .
+\]
+Replace \(\ell\) on \(E\) by its corner value, incurring
+\(O_{\log}(s^{-10})\) in (16) by (5). The last bound and Cauchy--Schwarz
+allow replacement of the mean gradient on \(E\) by \(q/\sqrt s\)
+at cost \(O_{\log}(\sqrt{b_0}/s)\) in \(L^2\) of the environment.
+Restoring the variation of \(\ell\) gives just
+\(s^{-1}\langle q,\ell_{D_m}p\rangle_{D_m}\), by N(30).
+Each coefficient here averages transverse Fourier modes with
+\(1/K<|\xi|\le1/a\). At least one transverse coordinate has magnitude
+at least \(|\xi|/\sqrt2\). The normalized exponential sum over that
+coordinate, including any endpoint half weights, is bounded by
+\(C\min(1,K/m)\) by the geometric sum. By Parseval and (5) the
+\(L^2\) norm is \(O_{\log}(s^{-1}\min(1,K/m))\). This proves the
+upper matrix bound in (15), uniformly in the data by bilinearity
+of the errors and fixed dimension. Duality gives the full bound.
+
+\subsection{A contraction at a fixed ratio of lengths}
+
+Fix the stream cutoff \(K\) and the normalization \(s\). Use indices
+\(X\) for cube lengths and omit \(K,s\) from the notation. Set
+\[
+ g_X=\operatorname{tr}(\mathbb E M_{D_X}-I),\qquad
+ \epsilon_X^2=\mathbb E\|M_{D_X}-I\|^2.
+\]
+For \(c_i=(e_i,e_i)\) and \(\nabla z=\nabla\psi-F\) the energy
+\(\|\nabla z\|^2=c_i\cdot(M-I)c_i\) by (1) and skew symmetry.
+Consequently \(g_X\) is the sum of the expectations of these three
+energies, since reversing all signs makes the mixed block odd.
+In particular \(0\le g_L\le g_m\) for \(L\ge m\). Also
+\(\epsilon_L^2\le\epsilon_m^2\). Indeed, \(M_{D_L}\le\operatorname{av}_Q M_Q\)
+on the partition into \(m\)-cubes. Duality bounds
+\(\|M_{D_L}-I\|\) by \(\|\operatorname{av}_Q M_Q-I\|\), and Jensen
+gives the assertion.
+
+We show that for a sufficiently large \emph{fixed} dyadic \(A\) and \(L/m\ge A\)
+in the range considered here,
+\[
+ g_L\le\theta g_m+C\epsilon_m^2+O(s^{-10}),\qquad 0<\theta<1.      \tag{17}
+\]
+Use the proof of N Proposition 4.1 with one slab, making a second
+partition in N(89). Partition the \(m\)-cubes \(Q\) into \(a\)-cubes
+\(B\), \(a\asymp m s^{-20}\). Work on the event where (9) gives
+\(M_B\le2I\) on all these cubes and the stream maximum on \(D_L\)
+is at most \(s^3\). Its complement has negligible cost.
+
+For clarity, for one direction let \(z=z_{D_L}\), \(E=\|\nabla z\|_{D_L}^2\),
+\(J^U=(-I+k_{K,U})\nabla z\) on a subcube \(U\), and
+\(D=\operatorname{av}_Q s^{-1}|\langle J^Q\rangle_Q|^2\).
+N(81)--(83), summed over the directions, give
+\[
+ \sum_i\mathbb E[1_{\rm good} D]\le C(g_m-g_L+\epsilon_m^2).
+\]
+Indeed the local solution \(z_Q\) has rescaled mean flux given by the
+first triple of \((M_Q-I)c_i\). The harmonic difference \(z-z_Q\)
+is controlled by (3) and the exact drop N(31).
+
+Take the smooth rescaled cutoff \(\chi\) of N(85), one on the central
+cube of side \(L/2\). Write \(z_e,\chi_e\) for the endpoint averages
+and \(V=(z_e-\langle z\rangle_{D_L})\nabla\chi\), \(V_U=\langle V\rangle_U\).
+Testing against \(\chi(z-\langle z\rangle_{D_L})\) as in N(85) gives
+\[
+ \langle\chi_e\nabla z,\nabla z\rangle_{D_L}
+ \le |\langle V,J^{D_L}\rangle_{D_L}|+Cs^3 E/L .
+\]
+The commutator bound uses the oscillation of \(\chi\) on one plaquette.
+N(87)--(88), using the improved Poincaré estimate N(78) with the
+\(a\)-partition, give on the good event
+\[
+ s\|V\|^2_{D_L}\le CE,\quad
+ \operatorname{av}_{U:\operatorname{side}(U)=b}\|V-V_U\|_U^2
+ \le C(b^2/s+a^2) E/L^2 \quad(b=m,a).
+\]
+By weighted assembly the pairing in the test is exactly
+\[
+ \operatorname{av}_Q V_Q\cdot\langle J^Q\rangle_Q
+ +\operatorname{av}_B (V_B-V_{Q(B)})\cdot\langle J^B\rangle_B
+ +\operatorname{av}_B\langle V-V_B,J^B\rangle_B .
+\]
+Here the parent \(Q(B)\) is taken in the partition. The first term
+costs \(C\sqrt{ED}\). The second costs \(C(m+a\sqrt s) E/L\) by Jensen
+on \(V-V_Q\) and (3) on \(B\). The last costs \(Ca(1+s^3)E/L\)
+using the full flux norm only at the finer scale. Thus for large \(A\)
+and then large \(s\), Young's inequality bounds the cutoff energy by
+\(E/32+CD\). The complement costs \(O(s^{-10})\) in expectation.
+The central cube is tiled by \(m\)-cubes. Comparing with \(z_Q\)
+by N(81),(91) yields
+\[
+ g_m/8\le g_L/16+C(g_m-g_L+\epsilon_m^2)+O(s^{-10}).
+\]
+As \(g_L\le g_m\), this proves (17).
+
+First set \(K=L,\ m=L/A,\ s=s_m\). Then (12) gives
+\(g_m\le e_m+O_{\log}(b_0/s)\), and
+\[
+ g_L=(s_L/s)e_L+3(s_L/s+s/s_L-2)
+\]
+by the flux block at the matching normalization. By (14),(15),
+\(\epsilon_m^2\lesssim_{\log}s^{-2\mu}+s^{-2}\), and \(s_L/s\to1\).
+For any fixed \(\theta'\in(\theta,1)\), eventually
+\[
+ e_L\le\theta'e_{L/A}+O_{\log}(s^{-2\mu}+s^{-2}).
+\]
+Iterate backwards \(\lceil C_1\log s\rceil\) times with \(C_1\) fixed
+large enough to make the initial contribution \(O(s^{-3})\).
+All lengths are still within fixed powers of \(s\), and the one-step
+constants are uniform since \(A\) is fixed. This improves \(\mu\)
+to \(\min(2\mu,2)\). Starting with (2) and repeating finitely often gives
+\[
+ e_R\lesssim_{\log}s_R^{-2}.                                    \tag{18}
+\]
+
+Now fix \(K=R,\ s=s_R,\ m\asymp R s^{1/16},\ L\asymp R s^{1/8}\).
+By (15) and (18), \(\epsilon_m^2\lesssim_{\log}s^{-2-1/8}\), while
+\(g_m\le e_R\). Apply (17) at successive ratios \(A\) starting at \(m\)
+and ending at the largest such length at most \(L\). Each error is
+bounded by \(C\epsilon_m^2+O(s^{-10})\), and the initial term has an
+additional factor \(\theta^{\lfloor\log_A(L/m)\rfloor}\).
+By monotonicity and (14) this gives for some \(\gamma>0\)
+\[
+ g_L=O(s^{-2-\gamma}),\qquad
+ \mathbb E\|u_L/L\|_{D_L}^2\lesssim_{\log}s^{-3}                  \tag{19}
+\]
+for unit normalized data in the potential estimate.
+
+\subsection{The stationary resolvent}
+
+Write \(\phi_j\) for the line signs at zero and \(G\) for the
+generator on environments, with the three jumps
+\(\omega\mapsto\tau_{\phi_j e_j}\omega\) at rate one each.
+We also allow an independent uniform shift of a grid, translated
+together with the environment. Each jump preserves the product law
+since its sign is constant along the corresponding line.
+All norms in this section without cell subscripts are stationary
+\(L^2\) norms, including any grid shift. With forward differences
+\(\nabla\) and \(H=\nabla^*\nabla/2\), the symmetric part of \(G\)
+is \(-H\). Indeed the inverse jumps use the opposite signs.
+Set \(\lambda=T^{-1}\) and \(\mathcal R=(\lambda-G)^{-1}\).
+Testing the resolvent equation against the solution gives
+\[
+ \sqrt\lambda\|\mathcal R(b+\nabla^*B)\|
+ \le C(\lambda^{-1/2}\|b\|+\|B\|).                               \tag{20}
+\]
+For any cutoff \(R\), N(36)--(37) give
+\[
+ Gf=-\tfrac12\nabla^*(I+k_R)\nabla f+v_R\cdot\nabla_{\rm cen} f,
+ \qquad -\tfrac12\nabla^*k_R e_i=\phi_i-v_{R,i}.
+\]
+The centered difference is half the difference between the two
+neighbor values. Thus \(v_R\cdot\nabla_{\rm cen}f=-\nabla^*(v_R f_e)\)
+where the \(j\)-component uses \(v_{R,j}\) times the average of \(f\)
+at the endpoints of the \(j\)-edge. This follows from line constancy.
+
+Choose
+\[
+ R\asymp\sqrt T(\log T)^{-5},\quad s=s_R,\quad
+ L\asymp R s^{1/8},\quad a\asymp R s^{-20}.
+\]
+Then \(s\sim D_T=\sqrt{2/\pi}\sqrt{\log(e+T)}\) by (2).
+Use the uniform grid shift modulo \(L\) and the nested grids of side
+\(L\) and \(a\). As in N(172)--(174), the squared stationary norm of
+a weighted assembly is at most the expectation of the squared cell
+norm on a reference cube. Indeed average first over the translates
+and use Jensen on shared edges. The same holds for the endpoint
+averages of potentials, with a fixed dimension factor. Every assembled
+current made of local \(j\)'s from (1) is divergence free since it pairs
+to zero with the gradient of any finitely supported test function.
+
+\subsubsection{The drift above the cutoff}
+
+On each \(L\)-cube use the potential \(U\) from (1) with cutoff \(R\)
+and physical data \((e_1,s e_1)\). The potentials agree on the boundary,
+and \(F=e_1+\nabla U\) agrees on shared edges. Write \(B\) for the
+assembly of \(F-\nabla\psi=(I+k_{R,Q})F-g\).
+The divergence of the assembly of \(g\) vanishes. Thus as in N(183)
+\[
+ \phi_1+GU=v_{R,1}+\nabla^*(-B/2-v_R U_e).
+\]
+By (19), \(\|B\|^2\le s g_L=o(s^{-1})\) and
+\(\|U\|\lesssim_{\log}L/s\), since the data are \(\sqrt s\,c_1\)
+in the normalization of (1). On an \(L\)-cube the supremum of \(R|v_R|\)
+is \(O_{\log}(1)\) with overwhelming probability by (5) on the
+\(R\)-subcubes. Hence
+\[
+ \|v_R U_e\|\lesssim_{\log}L/(Rs)=O_{\log}(s^{-7/8}).
+\]
+Here one uses the supremum before taking the spatial average. On the
+complement apply Hölder to the supremum and the cell norm of \(U/L\),
+whose moments grow at most polynomially in \(s\) by Poincaré and (1).
+As \(\sqrt\lambda\|U\|=o(s^{-1/2})\), (20) gives
+\[
+ \|\mathcal R\phi_1-\mathcal R v_{R,1}\|=o(\sqrt{T/s}).           \tag{21}
+\]
+
+\subsubsection{The retained drift}
+
+Set \(w=(\lambda+sH)^{-1}v_{R,1}\). On the transverse plane its
+multiplier on the first-axis signs is
+\[
+ \frac{\mathbf 1_{\{|\xi|\le1/R\}}}
+      {\lambda+s\,h(\xi)},\qquad h(\xi)=2-\cos\xi_2-\cos\xi_3 .
+\]
+By Parseval and \(h(\xi)\asymp|\xi|^2\),
+\[
+ \|w\|\le C\sqrt{T/s},\qquad
+ \|\nabla w\|^2\le C s^{-2}\log(1+sT/R^2)\lesssim_{\log}s^{-2}.
+\]
+In a reference cube of side \(R\), the supremum of
+\(|\nabla w|+R|\nabla^2 w|\) is \(O_{\log}(1/s)\) with overwhelming
+probability. For this use the Taylor series argument of (5) on the
+gradient multiplier. Each factor \(R\xi_j\) has modulus at most one,
+so after removing factorials each coefficient has second moment at
+most \(C s^{-2}\log(1+sT/R^2)\). This also bounds arbitrary fixed
+moments of the scaled supremum up to powers of \(\log s\).
+
+On each \(a\)-cube \(Q\) choose \(P_Q=\nabla w(x_Q)\) at its lower
+corner, and use cutoff \(R\) with physical data \((P_Q,sP_Q)\)
+in (1). Write \(W\) for the assembled potential. Pointwise in the
+environment, (9) and (18) give on the good event, for
+\(p=\sqrt s P_Q\),
+\[
+ \|F-\nabla\psi\|_Q^2
+ =(p,p)\cdot(M^R(Q;s)-I)(p,p)\lesssim_{\log}s^{-3/2},
+ \qquad \|W\|_Q\lesssim_{\log} a/\sqrt s.
+\]
+The second bound uses Poincaré and the energy in (1).
+These estimates use uniformity in the data, so no independence of
+\(P_Q\) from the cell is needed. On exceptional events apply Hölder
+as for \(U\), using the gradient supremum bound in moments. Thus
+\[
+ \sqrt\lambda\|W\|+\|v_R W_e\|
+ \lesssim_{\log}(\sqrt\lambda+1/R)a/\sqrt s=o(s^{-1/2}).
+\]
+Before assembly the identity on \(Q\) is
+\[
+ (I+k_{R,Q})(\nabla w+\nabla W)-s\nabla w
+ = j+(F-\nabla\psi)+(I+k_{R,Q}-sI)(\nabla w-P_Q).
+\]
+The last term has cell norm \(O_{\log}(s^3 a/(Rs))\) on the good
+event by the second difference bound, with negligible exceptional
+cost. The left side assembles to the global expression with \(k_R\),
+since it uses the single gradient \(\nabla(w+W)\). The \(j\)-term
+has zero assembled divergence. Hence
+\[
+ \nabla^*((I+k_R)(\nabla w+\nabla W)-s\nabla w)=\nabla^*B',
+ \qquad\|B'\|=o(s^{-1/2}).
+\]
+
+It remains to treat \(v_R\cdot\nabla_{\rm cen} w\). Choose a further
+cutoff \(D\asymp\sqrt T\,s^{10}\). Subtracting the generator formulas
+at \(D\) and \(R\) yields
+\[
+ v_R\cdot\nabla_{\rm cen} w
+ =\nabla^*\big(-\tfrac12(k_D-k_R)\nabla w-v_D w_e\big).
+\]
+By (35) of N each band coefficient has variance \(O(\log(D/R))\),
+and \(\|v_D\|\le C/D\). The fields in these products are linear
+forms in independent signs. Their fourth moments are bounded by
+three times the squares of their second moments componentwise.
+The plaquette formula uses only finitely many neighboring values.
+Thus the norm of the current on the right is at most
+\[
+ C\sqrt{\log(D/R)}\,\|\nabla w\|+C\|w\|/D=o(s^{-1/2}).
+\]
+Combining these bounds, \((\lambda-G)(w+W)-v_{R,1}\) is
+\(\lambda W\) plus the divergence of a current of norm \(o(s^{-1/2})\).
+By (20), \(\|\mathcal R v_{R,1}-w\|=o(\sqrt{T/s})\).
+
+Now let \(g_T^d=(T^{-1}+dH)^{-1}\phi_1\) for speed \(d>0\).
+Removing the Fourier cutoff from \(w\) costs at most \(CR/s\) in
+norm by integration of \(C/(s^2|\xi|^4)\) over \(|\xi|>1/R\).
+Replacing \(s\) by \(D_T\) costs \(o(\sqrt{T/s})\) by the uniform
+relative multiplier bound \(O(|s/D_T-1|)\).
+With \(a_T^2=T/\sqrt{\log(e+T)}\), (21) therefore gives
+\[
+ \|r_T-g_T^{D_T}\|=o(a_T),\qquad r_T=(T^{-1}-G)^{-1}\phi_1 .     \tag{22}
+\]
+Both vectors here depend only on the original environment. Indeed
+the subspace independent of the grid shift is invariant under the
+semigroup, so its resolvent is unchanged by the enlargement.
+
+\subsection{Fixed time}
+
+We include the self-contained Laplace-inversion step (following the
+time-convention reduction noted in the problem proposal, OpenRSI-Foundation/physics-commons\#9747) to pass from the resolvent to fixed time. Write \(P_t=\exp(tG)\) and
+\(h_t^d=\int_0^t e^{-d rH}\phi_1\,dr\). Then \(h_T^{D_T}\) is
+the predictor in the question since the first-axis signs form a
+transverse field. The conditional mean is
+\(m_t=\int_0^t P_r\phi_1\,dr\), by integration of the drift.
+Since
+\[
+ m_t=(I-P_t)r_t+t^{-1}\int_0^tP_r r_t\,dr,
+\]
+(22) gives \(\|m_t\|\le3\|r_t\|\le C a_t\), also for small \(t\)
+by contraction. The Fourier integral gives
+\(\|h_t^d\|+\|g_t^d\|\le C\sqrt{t/d}\).
+
+Define \(Z_T(u)=(m_{Tu}-h_{Tu}^{D_T})/a_T\) for \(u\ge0\).
+By \(m_{t+r}-m_t=P_t m_r\) and the analogous heat identity,
+\[
+ \|Z_T(u)-Z_T(v)\|\le C\sqrt{|u-v|}(1+|\log|u-v||)^{1/4}
+ \quad(u\ne v).
+\]
+This uses \(\log(e+T)\le\log(e+Tx)+|\log x|\) for \(0<x\le1\).
+For each \(b>0\) the integral of \(Z_T(u)\) against \(b e^{-bu}du\)
+equals \((r_{T/b}-g_{T/b}^{D_T})/a_T\), tending to zero in norm
+by (22) and \(D_{T/b}/D_T\to1\). If \(\|Z_T(1)\|\) stayed bounded
+below along a subsequence, take unit scalar functionals realizing
+these norms. The resulting functions have a locally uniform
+subsequential limit by the modulus above and \(Z_T(0)=0\).
+It has all Laplace integrals zero by dominated convergence, hence
+vanishes identically, contradicting its value at one. Thus
+\[
+ \boxed{\mathbb E|m_T-h_T^{D_T}|^2=o(T/\sqrt{\log(e+T)}).}
+\]
+In particular \(\mathbb E m_T^2\sim(\sqrt{2/\pi}\log 2\,/2)
+T/\sqrt{\log T}\) by the covariance calculation in the question.
+
+\section{Uniform Path Coupling and Functional Gaussian Limit}
+
+I use the cell bounds through (19) of PROOF,
+and the local stream identities N(12),(16),(30),(36) as there.
+This argument goes directly from the cell estimates to the time domain.
+The two-sided derivative estimate in \S1 was also suggested independently
+by the author of PROOF.
+
+Put \(D_t=\sqrt{2/\pi}\sqrt{\log(e+t)}\), \(a_T^2=T/\sqrt{\log(e+T)}\),
+and \(h_t^d=\int_0^t e^{-drH}\phi_1\,dr\). For the same realization of
+all the arrows,
+\[
+ \mathbb E\sup_{0\le t\le T}|m_t-h_t^{D_T}|^2+
+ \mathbb E\sup_{0\le t\le T}|m_t-h_t^{D_t}|^2=o(a_T^2). \tag{P1}
+\]
+In particular the three conditional means in the problem, divided by
+\(a_T\) and observed at times \(Tu,\ 0\le u\le1\), converge jointly
+in law in \(C([0,1],\mathbb R^3)\). The three limits are independent
+centered Gaussian processes. Each has covariance
+\[
+ \frac{\sqrt{2/\pi}}4
+ \big((u+v)\log(u+v)-u\log u-v\log v\big) , \tag{P2}
+\]
+with \(0\log0=0\). Their finite-time covariance functions converge
+uniformly after normalization.
+
+\subsection{Two maximal estimates}
+
+Use the stationary environment space with the uniform grid shift of \S6
+of PROOF. Set \(P_t=e^{tG}\), \(G+G^*=-2H=-\nabla^*\nabla\).
+Norms without subscripts are in stationary \(L^2\), including the shift.
+For a time family \(F\), put \(\mathcal M_T(F)=\|\sup_{0\le t\le T}|F_t|\|_2\).
+All families below have continuous versions for the time supremum.
+Indeed the bounded generator gives differentiable \(L^2\) trajectories
+and integration of their derivatives gives absolutely continuous
+versions on finite intervals.
+
+For every stationary current \(J\in L^2\),
+\[
+ \mathcal M_T\left(\int_0^t P_r\nabla^*J\,dr\right)
+ \le C\sqrt T\,\|J\|. \tag{P3}
+\]
+For a proof, let \(f=(T^{-1}+H)^{-1}\nabla^*J\).
+Testing against \(f\) gives
+\(T^{-1/2}\|f\|+\|\nabla f\|\le C\|J\|\).
+Along the stationary process \(Y_r\) on \([0,T]\), use the forward
+Dynkin martingale \(M\) for \(f,G\) and the backward one \(N\) for
+\(f,G^*\) on the reversed interval. At deterministic times,
+\[
+ M_t+N_T-N_{T-t}=2\int_0^t Hf(Y_r)\,dr .
+\]
+Each terminal second moment equals \(T\|\nabla f\|^2\), by stationarity
+and the identity for \(G+G^*\). Bounded truncation and \(L^2\)
+convergence justify the identities for \(f\in L^2\).
+Apply Doob's inequality on rational times and continuity of the integral.
+The term \(T^{-1}\int_0^t f(Y_r)\,dr\) costs at most \(\|f\|\) in
+the maximal norm. Conditional expectation given \(Y_0\) and Jensen
+give (P3).
+
+For \(s\asymp\sqrt{\log T}\), \(T\ge 3\), and any fixed \(N>0\),
+\[
+ \mathcal M_T(P_t f)\le C_N s^5\|f\|+C_N T^{-N}\|f\|_4 ,
+ \qquad f\in L^4. \tag{P4}
+\]
+Take a dyadic cutoff \(D_*\asymp T^{N+3}\).
+By N(35),(44) each stream coefficient has variance \(O_N(s^2)\).
+Clip coefficients at \(s^3\) in the plaquette action to form a
+bounded operator. By N(16),(46) its norm is \(O(s^3)\).
+The omitted coefficient has \(L^4\) norm \(O_N(T^{-N-3})\) by the
+tail \(C e^{-c_N s^4}\) at the clipping threshold.
+Also \(\|v_{D_*}\|_4\le C/D_*\).
+All these bounds hold on the enlarged stationary space. The stream
+at one edge only uses finitely many translated coefficients and values.
+By Hölder and the \(L^4\) contraction of \(P_r\), N(36) therefore gives
+\[
+ |\langle h,GP_r f\rangle|
+ \le C_N\|\nabla h\|
+ \left(s^3\|\nabla P_r f\|+T^{-N-3}\|f\|_4\right).
+\]
+Here the last drift is written as the divergence of \(-v_{D_*}(P_r f)_e\)
+using the endpoint average. For \(t\ge1\),
+\[
+ \langle h,GP_t f\rangle
+ =\frac1t\int_0^t\langle P_{t-r}^*h,GP_r f\rangle\,dr .
+\]
+Both \(\int_0^t\|\nabla P_r f\|^2\,dr\le\|f\|^2\) and its adjoint
+counterpart follow by differentiating the squared norm. Thus
+\[
+ \|GP_t f\|\le C_N s^3 t^{-1}\|f\|+
+ C_N T^{-N-3}t^{-1/2}\|f\|_4 .
+\]
+For \(0\le t\le1\) use boundedness of \(G\).
+Integrating the derivative proves (P4).
+
+For \(J\in C^1([0,T],L^2)\) with \(J_0=0\), time integration
+and (P3) give
+\[
+ \mathcal M_T\left(\int_0^t P_{t-r}\nabla^* J_r\,dr\right)
+ \le C\sqrt T\int_0^T\|\dot J_r\|\,dr . \tag{P5}
+\]
+Indeed the inner time integral after exchanging integrals is the
+primitive in (P3) for \(\dot J_b\), stopped at \(t-b\) for \(b\le t\).
+For Bochner integrable \(f\in L^1([0,T],L^4)\), Minkowski and (P4) give
+\[
+ \mathcal M_T\left(\int_0^t P_{t-r} f_r\,dr\right)
+ \le C_N\int_0^T(s^5\|f_r\|+T^{-N}\|f_r\|_4)\,dr . \tag{P6}
+\]
+These inequalities follow first on rational times, then on the
+full interval by the continuous versions.
+
+\subsection{Removing the high frequencies}
+
+Use dyadic lengths
+\[
+ R\asymp\sqrt T(\log T)^{-5},\quad s=s_R,\quad
+ L\asymp R s^{1/8},\quad a\asymp R s^{-20},\quad
+ D\asymp\sqrt T\,s^{10}.
+\]
+Write \(\lesssim_{\log}\) for losses of a fixed power of \(1+\log s\).
+Thus \(s\sim D_T\), \(R\asymp\sqrt T\,s^{-10}\).
+Here \(D\) and \(D_*\) are different cutoff lengths.
+Use the nested grids and weighted assembly of \S6 of PROOF.
+For the \(L\)-cell potential \(U\) at cutoff \(R\), physical data
+\((e_1,s e_1)\), the argument leading to (21) gives
+\[
+ \phi_1+GU=v_{R,1}+\nabla^* B_0,\quad
+ \|B_0\|=o(s^{-1/2}),\qquad \|U\|\lesssim_{\log} L/s .
+\]
+The current \(B_0\) here includes the endpoint term
+\(-v_R U_e\) and minus one half of the assembled field
+\(F-\nabla\psi\). Moreover \(\|U\|_4\le T^C\) for a fixed \(C\).
+Indeed a pointwise vertex value on a cube of side \(b\) is bounded
+by \(C b^{3/2}\) times its weighted spatial norm. Poincaré and N(47)
+give polynomial bounds on all fixed moments of the spatial norm of
+\(U/L\) in \(s\). No dimension-free fourth moment for \(U\) is needed.
+
+Use (P3) on \(B_0\) and (P4) on \(U\) with \(N>C+2\).
+Since \(s^5L/s=o(a_T)\) and
+\(\int_0^t P_rGU\,dr=P_tU-U\),
+\[
+ \mathcal M_T\left(m_t-\int_0^t P_r v_{R,1}\,dr\right)=o(a_T).
+ \tag{P7}
+\]
+
+\subsection{The low-frequency response}
+
+Put \(w_t=\int_0^t e^{-rsH}v_{R,1}\,dr,\ b_t=(R^2+st)^{1/2}\).
+On each \(a\)-cube \(Q\) with lower corner \(x_Q\), solve (1) of
+PROOF at cutoff \(R\), with physical data
+\((p_Q(t),s p_Q(t))\), where \(p_Q(t)=\nabla w_t(x_Q)\).
+Write \(W_t\) for the assembled potential. The map from this data to
+the solution is linear. In each derivative the new data therefore
+come from \(\dot w_t=e^{-tsH}v_{R,1}\). All estimates below hold
+for each \(t\) with the same constants. We need integrals of norms,
+so no exceptional set uniform over the continuum of times is required.
+
+For \(j=0,1,2\), each forward spatial difference of order \(j\) of
+\(\dot w_t\) has stationary \(L^2\) norm bounded by \(C b_t^{-1-j}\).
+Indeed the squared norm is at most
+\(C\int_0^{1/R}r^{2j+1}e^{-c st r^2}\,dr\).
+The supremum over a reference \(R\)-cube satisfies the same bounds
+up to logarithms with overwhelming probability. Expand the phase as
+in (5) of PROOF. Every multiplier factor \(R\xi_i\) has modulus at
+most one, so the coefficient bound also holds for every Taylor term
+before the factorial. N(44) and Minkowski give a factor \(C\sqrt k\)
+in moment order \(k\ge2\) for the supremum. Apply Markov with
+\(k=\lfloor\log s\rfloor\). In particular these suprema satisfy the
+bounds in every fixed moment after rescaling by \(b_t^{1+j}\).
+
+Let \(B'_t\) be the assembly of the following field on \(Q\),
+\[
+ (F_t-\nabla\psi_t)+(I+k_{R,Q}-sI)(\nabla w_t-p_Q(t)).
+\]
+As in \S6 of PROOF, the identity for the assembled divergence is
+\[
+ \nabla^*((I+k_R)\nabla(w_t+W_t)-s\nabla w_t)=\nabla^*B'_t .
+\]
+The only dropped term is the assembled current \(j_t\), which has
+zero divergence for each realization, including these random data.
+By (9),(18) in PROOF the normalized matrix on a reference \(a\)-cube
+differs from \(I\) by \(O_{\log}(s^{-1/2})\) with overwhelming probability.
+Apply this bound with normalized derivative data
+\((\sqrt s\,\dot p_Q(t),\sqrt s\,\dot p_Q(t))\).
+The local square \(\|\dot F_t-\nabla\dot\psi_t\|_Q^2\)
+is at most \(C_{\log}s^{1/2}b_t^{-4}\) there, using N(29).
+The variation of \(\nabla\dot w_t\) across this cube is
+\(O_{\log}(a b_t^{-3})\). Use N(46) and \(K_*\le s^3\)
+for the second term. Since \(b_t\ge R\) and \(a/R=O(s^{-20})\),
+after averaging over the grid shift we get
+\[
+ \|\dot B'_t\|\lesssim_{\log}s^{1/4} b_t^{-2},\qquad
+ \|\dot W_t\|+R\|v_R(\dot W_t)_e\|
+       \lesssim_{\log}a\sqrt s\, b_t^{-2}. \tag{P8}
+\]
+For the second estimate use Poincaré, the old energy bound (1)
+and the local supremum of \(R|v_R|\).
+On each exceptional event apply Hölder after scaling the spatial
+norms in (P8) by \(b_t^2\), also dividing the potential by \(a\).
+These rescaled cell quantities have moments bounded by powers of \(s\),
+by the preceding Taylor bounds and N(46),(47). As for \(U\), the
+pointwise estimate using the cell volume gives
+\(\sup_{t\le T}\|\dot W_t\|_4\le T^C\) with fixed \(C\).
+
+Define
+\[
+ J_t=\tfrac12 B'_t+v_R(W_t)_e+
+       \tfrac12(k_D-k_R)\nabla w_t+v_D(w_t)_e .
+\]
+Subtract the two generator expressions at \(R,D\) as in PROOF.
+Since \((\partial_t+sH)w_t=v_{R,1}\),
+\[
+ (\partial_t-G)(w_t+W_t)-v_{R,1}=\dot W_t+\nabla^*J_t,\qquad
+ w_0=W_0=J_0=0 . \tag{P9}
+\]
+N(35),(44) give an \(L^4\) bound \(C\sqrt{\log(D/R)}\)
+for each band coefficient, \(C/D\) for a component of \(v_D\),
+and \(C b_t^{-1-j}\) for an order \(j\) difference of \(\dot w_t\).
+For fixed \(T\), all heat fields are differentiable in every finite
+moment by the bounded lattice generator and N(44). On each finite cell
+the solution map is linear in the data. Its random operator norm has
+all finite moments by N(47), Poincaré and the pointwise vertex bound.
+Thus by Hölder \(J\in C^1([0,T],L^2)\) and \(\dot W\in C([0,T],L^4)\).
+There are finitely many plaquette terms at an edge. By Hölder and (P8),
+\[
+ \|\dot J_t\|\lesssim_{\log}
+ (s^{1/4}+a\sqrt s/R+1)b_t^{-2}+D^{-1}b_t^{-1}.
+\]
+Now \(\int_0^T b_t^{-2}dt=s^{-1}\log(1+sT/R^2)\lesssim_{\log} s^{-1}\)
+and \(\int_0^T b_t^{-1}dt\le2\sqrt{T/s}\). Consequently
+\[
+ \int_0^T\|\dot J_t\|dt=o(s^{-1/2}),\qquad
+ s^5\int_0^T\|\dot W_t\|dt\lesssim_{\log}s^5a/\sqrt s=o(a_T).
+\]
+Apply Duhamel to (P9), (P5) to \(J_t\), and (P6) to \(\dot W_t\)
+with \(N>C+2\). The unsubtracted endpoint \(W_t\) is controlled by
+the integral of \(\|\dot W_t\|\). We conclude that
+\[
+ \mathcal M_T\left(\int_0^t P_r v_{R,1}\,dr-w_t\right)=o(a_T).
+ \tag{P10}
+\]
+
+\subsection{The predictor and the path limit}
+
+For \(r>0\), Parseval on the transverse plane gives
+\[
+ \|e^{-srH}(\phi_1-v_{R,1})\|\le C(sr)^{-1/2}e^{-c sr/R^2}.
+\]
+Integration costs \(O(R/s)=o(a_T)\) in maximal norm.
+Also \(\|(e^{-srH}-e^{-D_T rH})\phi_1\|
+ \le C|s/D_T-1|(sr)^{-1/2}\) for sufficiently large \(T\), by
+the mean value theorem and integration on the same plane.
+This proves the first assertion of (P1) by (P7),(P10).
+
+For the varying diffusivity, differentiate \(h_t^{D_t}\). In addition
+to \(e^{-D_t tH}\phi_1\) there is the term
+\(-D'_t\int_0^t rH e^{-D_t rH}\phi_1\,dr\),
+of norm at most \(C(D'_t/D_t)\sqrt{t/D_t}\).
+Integrate this norm and
+\(\|(e^{-D_t tH}-e^{-D_T tH})\phi_1\|\) from 0 to \(T\).
+After \(t=Tu\) and division by \(a_T\), both integrands are dominated
+by \(C u^{-1/2}(1+|\log u|)^{1/4}\), using
+\(D_T/D_{Tu}\le(1+|\log u|)^{1/2}\) and boundedness of \(tD'_t/D_t\).
+Both tend to zero for fixed \(u>0\), since \(D_{Tu}/D_T\to1\)
+and \(tD'_t/D_t\to0\). This proves the second assertion.
+All final paths depend only on the original arrows, so their norms
+over the enlarged space coincide with the required norms.
+
+For \(h_{Tu}^{D_T}/a_T\), the covariance computation and the maximum
+line weight bound (each weight is at most $C D_T^{-1}(1+\log(1+D_T T)) = o(a_T)$) give finite-dimensional
+convergence with covariance (P2). The heat increment identity gives
+a squared \(L^2\) increment at most \(C|u-v|\), uniformly in \(T\).
+The fourth moment is at most three times its square by independence
+of the signs. Thus Kolmogorov's tightness criterion applies.
+The covariance functions converge uniformly by the increment estimate
+and compactness. Apply (P1) in all three directions to transfer tightness,
+finite-dimensional convergence and uniform covariance convergence
+to the center. The predictor families use independent line orientations
+in the three directions.
+
+\section{Extension to Two Oriented Coordinate Families}
+
+This is a separate extension of PROOF. We use its notation
+and refer to equations there by P, and to Nguyen arXiv:2612.38053v1
+by N. Now \(d_{\rm fix}=2,\nu=1\). The first two directions have
+independent orientations as in PC-91112, and the third has rate
+\(1/2\) to either neighbor.
+
+Write \(p_t^{(1)}\) for the one-dimensional symmetric heat kernel
+of variance \(t\). Set
+\[
+ D_T=\big((3/(2\pi))\log(e+T)\big)^{2/3},\qquad
+ h_T=\sum_{y,z\in\mathbb Z}\xi_{y,z}
+       \int_0^T p_{D_T t}^{(1)}(y)p_t^{(1)}(z)\,dt ,
+\]
+where \(\xi_{y,z}\) is the first-direction sign at \((0,y,z)\).
+Then
+\[
+ \mathbb E|m_T-h_T|^2=o(T/\sqrt{D_T}),\qquad
+ \mathbb E m_T^2\sim\frac{\log 2}{\pi}\frac T{\sqrt{D_T}}.        \tag{A}
+\]
+We give the modifications in detail. The free direction requires
+a modified frequency region in the last iteration.
+
+\subsection{Working with the same stream multiplier}
+
+Write \(S=\operatorname{diag}(s,s,1)\). Use the Fourier multipliers
+N(35) with this matrix, and data \((S^{-1/2}p,S^{1/2}q)\) in P(1).
+Write \(k_X^{[s]}\) for this stream with the ordinary spherical
+frequency cutoff \(1/X\). As in P, let \(s_X,e_X\) be the matching
+diffusivity and trace defect at both cutoff and cube length \(X\)
+with parameter \(s_X\). Here
+\[
+ s_X\sim((3/\pi)\log X)^{2/3},\qquad e_X=O(s_X^{-\rho})
+\]
+for some \(\rho>0\) by N(138). All lengths in a comparison are
+within fixed powers of \(s\) of the reference length. We use
+\(s=s_Z\) for one of these lengths. Then \(s_X\sim s\) uniformly.
+Write \(M^K(Q;s)\) for the matrix at stream \(k_K^{[s]}\) in
+normalization \(S\). N(77) gives P(3) with \(S^{1/2},S^{-1/2}\)
+acting on the means in place of scalar factors. All duality and
+assembly statements in P apply to this normalization as well.
+For all spherical cutoffs, relative changes of the stream parameter
+only have a small effect on expected energies in the matching cube.
+Indeed by N(74), if \(d=|s/s_X-1|\),
+\[
+ \mathbb E M^X(D_X;s)
+ = C_X \mathbb E M^X(D_X;s_X) C_X + O(ds^{-1/4}),                \tag{B}
+\]
+where \(C_X\) multiplies planar \(p\) by \(\sqrt{s_X/s}\) and planar
+\(q\) by \(\sqrt{s/s_X}\), fixing both vertical components.
+The boundedness hypothesis of N(74) holds at \(s_X\) by N(38),(40).
+The lower flux block in (B) is \textbf{exact} by N Proposition 2.3.
+
+Assume \(e_X\lesssim_{\log}s_X^{-\mu}\) globally, \(0<\mu\le3/2\).
+Put
+\[
+ \eta=s^{-\mu},\qquad b_0=\eta+s^{-1/2},\qquad b_1=\eta+s^{-3/2}.
+\]
+At matching normalization the bound P(6) holds with
+\(O_{\log}(\eta+s^{-1})\) for the two oriented axes by N(185).
+For the vertical data \(p=q=e_3\), \(x_3\) is harmonic for
+\(I+k_X^{[s]}\) by N(36). Testing against the zero-boundary
+potential \(u\) gives
+\(\|\nabla u\|^2=\langle\nabla u,F-\nabla\psi\rangle\).
+Thus its expected squared norm is at most \(e_X\) at \(s_X\).
+Reflection and linearity give P(6) on all data. The same proof gives
+\[
+ \mathbb E\|u/X\|^2\lesssim_{\log}\eta+s^{-1}+d                  \tag{C}
+\]
+on the matching cube with arbitrary parameter \(s=s_Z\).
+For the planar axes one may use N(187) directly. In fact, if the
+full walk has harmonic extension \(h\) of \(x_i\), the comparison
+of \(x_i/\sqrt s+u\) with \(h/\sqrt s\) there bounds the squared
+norm on the left before expectation by
+\(C\|F-\nabla\psi\|^2+C(1+X^2\|v_X\|_\infty^2)/s\).
+By (B) the first term has expectation \(O_{\log}(\eta+d)\) and
+the second is \(O(1/s)\) in expectation by the disk Fourier bound.
+
+For \(a\le K\), write \(\ell=k_K^{[s]}-k_a^{[s]}\). On a cube \(Q\)
+of side \(a\), the version of P(5) is
+\[
+ |\ell_{12}|\lesssim_{\log}s^{1/4},\quad
+ |\ell_{i3}|\lesssim_{\log}s^{-1/4}\quad(i=1,2),\quad
+ a|v_a-v_K|\lesssim_{\log}1,                                    \tag{D}
+\]
+uniformly with overwhelming probability, also for the stream
+coefficients after one lattice difference times \(a\). This follows
+from N(42) on each of \(O(\log s)\) bands and the Taylor expansion
+used for P(5). In particular
+\[
+ \|\ell S^{-1/2}\|\lesssim_{\log}s^{-1/4},\qquad
+ \|S^{-1/2}\ell S^{-1/2}\|\lesssim_{\log}s^{-3/4}.                \tag{E}
+\]
+The first bound is for the constant-data action, also valid at
+the cell boundary by N(16). For the second one may equivalently
+use the coefficient matrix at a point. P(4) holds here as well.
+Indeed the Fourier multipliers of the Taylor coefficients are
+bounded by \(Cs/|\xi|\) on the same annulus, so division by a fixed
+power of \(s\) suffices for N(50). P(7) is unchanged by N(36).
+The concentration inputs of P \S1 apply for the deterministic
+parameter \(s\) by N(41),(63), both for cubes and for rectangular
+cells of sides \(m,m,m/\beta\) with \(\beta\) dyadic and
+\(\sqrt s\le\beta<2\sqrt s\), tiled by much smaller cubes.
+
+\subsection{Matching lengths and the improved estimate}
+
+First fix \(s=s_a\). The P \S2 trial with only the projected current
+has expected linear term negligible by P(4), and squared error
+\(O_{\log}(b_0)\) by (C)--(E) and P(7). Thus
+\[
+ \mathbb E M^K(D_a;s_a)\le(1+O_{\log}(b_0))I.
+\]
+By subadditivity up to \(D_K\) and duality there, the exact flux
+block implies \(|s_K/s_a-1|\lesssim_{\log}b_0\). This holds for
+every pair of lengths. Hence (B),(C) and the same trial give the
+same rough bound on the expected matrix at the reference \(s\).
+The proof of P(9) using (D),(E) and concentration now gives
+\(\|M^K(D_X;s)-I\|\lesssim_{\log}\sqrt{b_0}\) with overwhelming
+probability. In that argument choose the tiling side
+\(a\asymp\min(K,X)s^{-B-2}\) as in P \S4.
+
+In P(10) only the mean gradient along the first coordinate is
+needed since the potential vanishes on the initial face of each
+row. Its weight in N(77) is \(s\). Therefore P(11) still gives
+\(\mathbb E\|u_X/X\|^2\lesssim_{\log}b_0/s\) for all such cubes.
+Apply P \S3 on \(D_a\) at parameter \(s\), with smaller side
+\(l\asymp a s^{-20}\). The local correcting flux now has normalized
+size \(|S^{-1/2}\ell(x_E)S^{-1/2}p|\lesssim_{\log}s^{-3/4}\).
+The spatial variation of \(\ell P\) costs
+\(O_{\log}((l/a)s^{-1/4})\) by (D). The projection of
+\(\ell\nabla u'\) costs \(O_{\log}((l/a)s^{-3/4})\) by P(7).
+Thus P(13) becomes
+\[
+ \|\Delta\|^2\lesssim_{\log}s^{-3/2}+\|u/a\|^2 ,
+\]
+with the same cancellation of linear terms. Consequently
+\[
+ \mathbb E M^K(D_a;s)\le\mathbb E M^a(D_a;s)
+        +O_{\log}(s^{-3/2}+b_0/s) I .                           \tag{F}
+\]
+Applying (F) first with \(s=s_a\) gives the improved ratio estimate
+\(|s_K/s_a-1|\lesssim_{\log}b_1\) by the same flux-block argument.
+Returning to arbitrary reference \(s\) by (B) on the matching
+cube and using (F), we get
+\[
+ \|\mathbb E M^K(D_X;s)-I\|\lesssim_{\log}b_1,\qquad
+ \mathbb E\|u_X/X\|^2\lesssim_{\log}b_1/s                       \tag{G}
+\]
+by the same proof as P(14). In particular (B) costs
+\(O_{\log}(s^{-1/4} b_1)\) beyond the exact change of normalization.
+
+\subsection{Rectangular cells and the last frequency cutoff}
+
+Write \(U_X=[0,X]^2\times[0,X/\beta]\) on the lattice. For spherical
+cutoffs, the counterpart of P(15) on \(U_m\) is
+\[
+ \epsilon_m:=\big(\mathbb E\|M^K(U_m;s)-I\|^2\big)^{1/2}
+ \lesssim_{\log} b_1+\sqrt{b_1/s}
+       +s^{-3/4}\sqrt{b_0}+s^{-3/4}.                              \tag{H}
+\]
+For the final iteration we will also use \(K=R,\ s=s_R\) with an
+elliptical low-frequency region on the plane \(\xi_i=0\) for each
+oriented direction \(i\). With \(j\) the other planar axis, retain
+in the low drift the frequencies
+\[
+              \xi_j^2+\xi_3^2/s\le R^{-2}.                        \tag{I}
+\]
+Use its complement as the indicator in N(35). N(36),(37) still hold
+since the cutoff is the same for both stream multipliers associated
+with one orientation. Under (I), (H) improves to
+\[
+ \epsilon_m\lesssim_{\log} b_1+\sqrt{b_1/s}
+       +s^{-3/4}\sqrt{b_0}+s^{-3/4}\min(1,R/m).                     \tag{J}
+\]
+
+Here are the details. For (I) use the old spherical stream at
+\(a\asymp\min(R,m)s^{-B-4}\). The added band is contained in the
+ordinary annulus \(1/R<|\xi|\le1/a\), since the ellipse contains the
+inner disk and is contained in the outer one. The estimates (D),(E),
+P(4) and P(7) thus apply to this band. In the last of (D), the drift
+difference is a linear form on a subset of the disk of radius \(1/a\).
+The bounds of \S2 used for the \emph{old} stream in the trial and its smaller
+subcubes are unchanged. In particular (F) still holds for the new
+stream on such \(a\)-cubes, and by tiling the expected matrix on
+larger cubes or rectangles differs from \(I\) by \(O_{\log}(b_1)\).
+The same tiling and concentration as for P(9) also give the rough
+high-probability bound on any cell of interest, taking the old
+side sufficiently small compared with its shortest side and \(R/\sqrt s\).
+The potential estimate in (G) follows on \(U_L\) as well. Use the
+row argument in the first coordinate, now with rows in \(U_L\)
+and smaller cubes of side \(\ll Ls^{-10}\) in the same range.
+
+In both (H),(J), the averaged square of the trial error is
+\(O_{\log}(s^{-3/2}+b_1/s)\) with overwhelming probability
+by concentration applied to (G) on the old \(a\)-cubes.
+The linear error involving \(\ell\nabla u\) costs
+\(O_{\log}(\sqrt{b_1/s})\). For P(16), N(77) on each smaller
+\(l\)-cube \(E\) and P(9) for the old cutoff imply
+\[
+ \mathbb E\operatorname{av}_{Q,E}
+   |S^{1/2}\langle\nabla\psi_Q\rangle_E-q|^2\lesssim_{\log} b_0
+\]
+as in P \S4. Contracting this error against
+\(S^{-1/2}\ell(x_E) S^{-1/2}p\) gives the term
+\(O_{\log}(s^{-3/4}\sqrt{b_0})\) in \(L^2\), by (E). Reinstating
+the spatial variation costs \(O_{\log}(s^{-10})\).
+The remaining term is the coefficient average of
+\(S^{-1/2}\ell S^{-1/2}\) on the large rectangle.
+Its norm in \(L^2\) is at most \(O_{\log}(s^{-3/4})\) by (E).
+In the elliptical case every frequency of the band has
+\(|\xi_j|\ge1/(\sqrt2 R)\) or \(|\xi_3|\ge\sqrt{s}/(\sqrt2 R)\).
+The corresponding geometric average on lengths \(m\) or \(m/\beta\)
+is at most \(C\min(1,R/m)\). This gives (J) by Parseval and P \S4.
+
+\subsection{Contraction}
+
+Let \(g_V=\operatorname{tr}(\mathbb E M^K(V;s)-I)\). For
+\(L/m\ge A\), with \(A\) a sufficiently large fixed dyadic integer,
+the contraction now reads
+\[
+ g_V\le\theta g_{U_m}+C\epsilon_m^2+O(s^{-10}),
+ \qquad V=D_L\ \text{or}\ U_L, \qquad 0<\theta<1 .               \tag{K}
+\]
+To see this, use the partition into \(U_m\)-cells \(Q\), and then
+cubes \(B\) of side \(a\asymp m s^{-20}\).
+For \(V=D_L\) use the \(\beta\) slabs in the proof of N(85).
+For \(V=U_L\) use just one slab. All estimates through N(85)
+are exactly the same, with the test defined on each slab using its
+own mean. N(87),(88) give
+\[
+ \|S^{1/2}V_{\rm test}\|^2\le CE,\quad
+ \operatorname{av}_Q\|S^{1/2}(V_{\rm test}-\langle V_{\rm test}\rangle_Q)\|_Q^2
+       \le C(m^2+a^2s) E/L^2
+\]
+with \(E=\|\nabla z\|^2\). For the fine cubes the analogous second
+quantity is bounded by \(Ca^2sE/L^2\). Indeed
+\(\|S^{1/2}\nabla\chi\|_\infty\le C\sqrt s/L\), and the oscillation
+of this vector on \(B\) is at most \(Ca s/L^2\). Apply ordinary
+Poincaré on \(B\) to the term with \(z_e-\langle z\rangle_B\),
+and N(78) on the slab to the remaining factor
+\(\langle z\rangle_B-\langle z\rangle_{\rm slab}\) in mean square.
+Thus the two partitions of the pairing in P \S5 give the respective
+costs
+\[
+ C\sqrt{E D},\qquad C(m+a\sqrt s)E/L,\qquad Ca\sqrt s(1+s^3)E/L,
+\]
+where \(D=\operatorname{av}_Q|S^{-1/2}\langle J^Q\rangle_Q|^2\).
+Use \(\|S^{-1/2}\|\le1\) for the last term. The commutator in
+N(85) costs \(Cs^3\beta E/L\). These bounds give (K) by exactly
+the absorption in P(17). The central subrectangles have total volume
+fraction \(1/8\) in either case.
+
+Take the ordinary spherical cutoff \(K=L,\ s=s_L,\ m=L/A\)
+and \(r=m/\beta\). Tile \(U_m\) with cubes of side \(r\).
+By (F) and (B),
+\[
+ g_{U_m}\le (s_r/s)e_r+2(s_r/s+s/s_r-2)
+                  +O_{\log}(b_1^2+s^{-1/4}b_1+s^{-3/2}+b_0/s).
+\]
+The vertical diagonal contributes its original nonnegative
+defect \(e_r^{(3)}\) to the changed trace, unscaled. The extra
+term \((1-s_r/s)e_r^{(3)}\) is included in \(O_{\log}(b_1^2)\).
+By (G),(H),(K), for fixed \(\theta'\in(\theta,1)\) we get
+\[
+ e_L\le\theta'e_{r}
+       +O_{\log}(s^{-2\mu}+s^{-\mu-1/4}+s^{-3/2}).
+\]
+Iterate backwards for \(C_1\log s\) steps as in P \S5. Here the
+ratio \(A\beta\) is not fixed. The total logarithmic length change
+is \(O((\log s)^2)=o(\log L)\), since at each step the current
+diffusivity is asymptotic to the initial one by N(138) as long
+as the logarithmic change has this size. Each single step uses
+only ratios bounded by fixed powers, so all its constants are uniform.
+This proves the improvement
+\(\mu\mapsto\min(2\mu,\mu+1/4,3/2)\), hence
+\[
+                  e_R\lesssim_{\log}s_R^{-3/2}.                  \tag{L}
+\]
+
+Finally take the elliptical cutoff (I) with \(s=s_R\),
+\(m\asymp R s^{1/16}\) and \(L\asymp R s^{1/8}\).
+By \S3 and (L), \(g_{U_m}\lesssim_{\log}s^{-3/2}\) and
+\(\epsilon_m^2\lesssim_{\log}s^{-3/2-1/8}\).
+Iterate (K) on the rectangles \(U_{A^n m}\) up to \(U_L\).
+Monotonicity of the mean defect and of the second moment of the
+operator norm error holds by the argument preceding P(17).
+For some \(\gamma>0\) we obtain
+\[
+ g_{U_L}=O(s^{-3/2-\gamma}),\qquad
+ \mathbb E\|u/L\|_{U_L}^2\lesssim_{\log}s^{-5/2}                 \tag{M}
+\]
+for unit normalized data in the second estimate, by \S3.
+
+\subsection{The stationary equation and time}
+
+Take \(R\asymp\sqrt T(\log T)^{-5}\) dyadic, \(s=s_R\sim D_T\),
+\(L\) as in (M), \(a\asymp R s^{-20}\), and \(\lambda=T^{-1}\).
+Use a uniform translate of the rectangular grid of \(U_L\) and
+its nested partition into \(a\)-cubes. Write \(v_R,k_R\) for
+the elliptical decomposition (I). The symmetric part of \(G\)
+remains \(-H\) since the free direction is unchanged by reversal.
+Thus P(20) still holds. We now require a divergence current of
+norm \(o(s^{-1/4})\).
+
+On the rectangles use physical data \((e_1,s e_1)\). The current
+\(B\) and potential \(U\) of P \S6 satisfy
+\[
+ \|B\|^2\le s g_{U_L}=o(s^{-1/2}),\qquad
+ \|U\|\lesssim_{\log} Ls^{-3/4}.
+\]
+The ellipse has area \(O(\sqrt s/R^2)\).
+On each \(U_L\) the supremum of \(|v_R|\) is
+\(O_{\log}(s^{1/4}/R)\) with overwhelming probability.
+For this apply the Taylor argument on cubes of side \(\asymp R/\beta\)
+and take a polynomial union. Thus
+\(\|v_R U_e\|\lesssim_{\log}(L/R)s^{-1/2}=o(s^{-1/4})\).
+Exceptional costs follow by the same moment estimates as in P \S6.
+Also \(\sqrt\lambda\|U\|=o(s^{-1/4})\). By P(20),(21) the
+resolvent on \(\phi_1\) may be replaced by the resolvent on \(v_{R,1}\)
+with error \(o(\sqrt T s^{-1/4})\).
+
+For \(H_S=\nabla^* S\nabla/2\) let \(w=(\lambda+H_S)^{-1}v_{R,1}\).
+The denominator in Fourier variables is
+\(\lambda+s(1-\cos\xi_2)+(1-\cos\xi_3)\).
+Changing variables to \((\sqrt s\,\xi_2,\xi_3)\) gives
+\[
+ \|w\|^2\le C T/\sqrt s,\qquad
+ \|S^{1/2}\nabla w\|^2
+ \le C s^{-1/2}\log(1+sT/R^2)\lesssim_{\log}s^{-1/2}.
+\]
+On the \(a\)-cubes the supremum of
+\(|S^{1/2}\nabla w|+(R/\sqrt s)|S^{1/2}\nabla^2 w|\)
+is \(O_{\log}(s^{-1/4})\) with overwhelming probability,
+with the weighting on the first difference index.
+This follows as above since \(|\xi|\le\sqrt s/R\) on (I).
+
+For each \(a\)-cube take physical data \((P_Q,S P_Q)\) with \(P_Q\)
+the corner gradient of \(w\). The normalized vector
+\(p=S^{1/2}P_Q\) has size \(O_{\log}(s^{-1/4})\) there.
+The rough bound in \S3 has size \(O_{\log}(s^{-1/4})\) by (L).
+Hence the squared defect in P \S6 is
+\(O_{\log}(s^{-3/4})\) and \(\|W\|\lesssim_{\log} a s^{-1/4}\).
+Poincaré and the drift supremum show
+\(\sqrt\lambda\|W\|+\|v_R W_e\|=o(s^{-1/4})\).
+The last freezing error in P \S6, with \(sI\) replaced by \(S\),
+is at most \(O_{\log}(s^3(a\sqrt s/R)s^{-1/4})\) and is negligible.
+
+For the remaining drift take \(D\asymp\sqrt T\,s^{10}\) and the
+same ellipse with \(R\) replaced by \(D\), keeping \(S\) fixed.
+By N(42) on the containing annulus \(1/D<|\xi|\le\sqrt s/R\),
+the \(12\) coefficient of \(k_D-k_R\) has \(L^2\) norm at most
+\(O_{\log}(s^{1/4})\) and the \(i3\) coefficients at most
+\(O_{\log}(s^{-1/4})\). The gradient of \(w\) has planar norms
+\(O_{\log}(s^{-3/4})\) and vertical norm \(O_{\log}(s^{-1/4})\).
+Using the fourth-moment inequality as in P \S6 gives
+\[
+ \|(k_D-k_R)\nabla w\|\lesssim_{\log}s^{-1/2},\qquad
+ \|v_Dw_e\|\le C\sqrt T/D.
+\]
+This proves \(\|\mathcal R v_{R,1}-w\|=o(\sqrt T s^{-1/4})\).
+Removing the ellipse costs \(O(Rs^{-3/4})\) in norm by integrating
+\(|z|^{-4}/\sqrt s\) over \(|z|>\sqrt s/R\) in the changed variables.
+Replacing \(s\) by \(D_T\) has a vanishing relative multiplier error.
+
+Finally P \S7 applies verbatim with \(a_t=\sqrt t D_t^{-1/4}\),
+and the fixed-speed heat generator having diffusivities \(d,d,1\).
+The fixed-speed predictor and resolvent norms are at most
+\(C\sqrt t\,d^{-1/4}\) by the same change of variables.
+The increment modulus uses \((1+|\log x|)^{1/6}\).
+This proves the first assertion in (A). For the second,
+\[
+ \frac{\sqrt{D_T}}{T}\mathbb E h_T^2
+ =\int_0^1\!\!\int_0^1 T\sqrt{D_T}\,
+ p^{(1)}_{TD_T(u+v)}(0)p^{(1)}_{T(u+v)}(0)\,du\,dv
+ \longrightarrow \int_0^1\!\!\int_0^1\frac{du\,dv}{2\pi(u+v)}
+ =\frac{\log2}{\pi}.
+\]
+Indeed the one-dimensional bound \(p^{(1)}_t(0)\le C/\sqrt t\)
+and the asymptotic \(p^{(1)}_t(0)\sim(2\pi t)^{-1/2}\)
+follow by Fourier inversion. This supplies the claimed constant.
+
+\begin{thebibliography}{9}
+\bibitem{Nguyen2026}
+T.-M.~Nguyen, \emph{Superdiffusive invariance principles for the 3D Manhattan walk and the Matheron--de Marsily model}, arXiv:2612.38053v1 [math.PR], 22~Dec.~2026, \url{https://arxiv.org/abs/2612.38053v1}.
+
+\bibitem{MdM1980}
+G.~Matheron and G.~de~Marsily, \emph{Is transport in porous media always diffusive? A counterexample}, Water Resources Research \textbf{16}(5) (1980), 901--917, \url{https://doi.org/10.1029/wr016i005p00901}.
+
+\bibitem{PC91112}
+X.~Zhang and Z.~Cui, \emph{PC-091112: Can transverse heat averaging predict the tracer cloud center on the 3D Manhattan lattice?}, OpenPhysics Commons issue \#9747, \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/9747}.
+\end{thebibliography}
+
+\end{document}
